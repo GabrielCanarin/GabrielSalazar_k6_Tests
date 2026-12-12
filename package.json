@@ -1,7 +1,7 @@
 {
   "name": "k6-performance-testing",
   "version": "1.0.0",
-  "description": "api performance tests with k6",
+  "description": "Load and performance tests with Grafana k6",
   "main": "index.js",
   "scripts": {
     "format": "prettier --write \"**/**.[jt]s?(x)\"",
@@ -12,5 +12,6 @@
   "devDependencies": {
     "k6": "^0.0.0",
     "prettier": "^3.3.3"
-  }
+  },
+  "author": "Gabriel Canarin Salazar"
 }

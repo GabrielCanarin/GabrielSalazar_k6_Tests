@@ -4,15 +4,14 @@ import http from 'k6/http';
 import { check } from 'k6';
 import { Trend, Rate } from 'k6/metrics';
 
-export const getContactsDuration = new Trend('get_contacts', true);
+export const shuffleDeckDuration = new Trend('shuffle_deck', true);
 export const successfulRequests = new Rate('successful_requests'); 
 
 export const options = {
   thresholds: {
     successful_requests: ['rate>0.95'],
-    http_req_duration: ['p(95)<5700'],
-    http_req_failed: ['rate<0.12'],
-    http_req_duration: ['avg<10000']
+    http_req_duration: ['p(95)<5700', 'avg<10000'],
+    http_req_failed: ['rate<0.12']
   },
   stages: [
     { duration: '20s', target: 10 },
@@ -47,10 +46,10 @@ export default function () {
   const res = http.get(`${baseUrl}`, params);
 
   successfulRequests.add(res.status === OK);
-  getContactsDuration.add(res.timings.duration);
+  shuffleDeckDuration.add(res.timings.duration);
 
   check(res, {
-    'GET Contacts - Status 200': () => successfulRequests,
-    'GET Contacts - Duração': () => getContactsDuration
+    'GET shuffle - status 200': r => r.status === OK,
+    'GET shuffle - duration under 5.7s': r => r.timings.duration < 5700
   });
 }
