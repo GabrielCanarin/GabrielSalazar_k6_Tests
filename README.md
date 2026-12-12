@@ -1,4 +1,4 @@
-# Performance Tests · Grafana k6
+# Performance Tests | Grafana k6
 
 **English** | [Português](README.pt-BR.md)
 
@@ -28,7 +28,7 @@ Load test for a public REST API written with Grafana k6. The script ramps virtua
 
 ## Stack
 
-JavaScript · Grafana k6 · GitHub Actions · Prettier
+JavaScript | Grafana k6 | GitHub Actions | Prettier
 
 ## Getting started
 

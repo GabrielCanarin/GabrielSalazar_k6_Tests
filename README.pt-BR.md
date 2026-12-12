@@ -1,4 +1,4 @@
-# Testes de Performance · Grafana k6
+# Testes de Performance | Grafana k6
 
 [English](README.md) | **Português**
 
@@ -28,7 +28,7 @@ Teste de carga de uma API REST pública feito com Grafana k6. O script aumenta o
 
 ## Tecnologias
 
-JavaScript · Grafana k6 · GitHub Actions · Prettier
+JavaScript | Grafana k6 | GitHub Actions | Prettier
 
 ## Como rodar
 
